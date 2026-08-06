@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pulse | Track Them. Watch Them.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#07131f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ---------- PAGE SYSTEM ---------- */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* ---------- NAV ---------- */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(8,15,30,.85);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#2fdcff;
+}
+
+.logo span{
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:28px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+    cursor:pointer;
+    padding-bottom:4px;
+    border-bottom:2px solid transparent;
+}
+
+nav a:hover{
+    color:#2fdcff;
+}
+
+nav a.active-link{
+    color:#2fdcff;
+    border-bottom:2px solid #2fdcff;
+}
+
+.cart-btn{
+    background:#2fdcff;
+    color:#000;
+    border:none;
+    padding:12px 26px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+@media(max-width:900px){
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
+
+/* ---------- MAIN CONTENT OFFSET ---------- */
+
+main{
+    padding-top:100px;
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+    min-height:80vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px 8%;
+    gap:40px;
+}
+
+.hero-text{
+    width:50%;
+}
+
+.hero-text h1{
+    font-size:68px;
+    line-height:1.1;
+}
+
+.hero-text h1 span{
+    color:#2fdcff;
+}
+
+.hero-text p{
+    margin-top:25px;
+    color:#c3d4e8;
+    font-size:20px;
+    line-height:34px;
+    max-width:520px;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.primary{
+    background:#2fdcff;
+    color:#000;
+}
+
+.secondary{
+    background:transparent;
+    border:2px solid #2fdcff;
+    color:white;
+}
+
+.buttons button{
+    padding:16px 34px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.secondary:hover,
+.primary:hover{
+    transform:translateY(-5px);
+}
+
+.hero-image{
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    position:relative;
+    border:2px solid #2fdcff;
+    box-shadow:0 0 50px rgba(47,220,255,.3);
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.hero-image::before{
+    content:"";
+    position:absolute;
+    width:50%;
+    height:50%;
+    left:50%;
+    top:0;
+    transform-origin:left bottom;
+    background:linear-gradient(90deg,transparent,rgba(47,220,255,.75));
+    animation:spin 4s linear infinite;
+}
+
+.hero-image::after{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#2fdcff;
+    top:65px;
+    left:230px;
+    box-shadow:0 0 20px #2fdcff;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+@media(max-width:900px){
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+.hero-text{
+    width:100%;
+}
+.hero-text p{
+    margin-left:auto;
+    margin-right:auto;
+}
+.buttons{
+    justify-content:center;
+}
+.hero-image{
+    margin-top:40px;
+    width:260px;
+    height:260px;
+}
+.hero-text h1{
+    font-size:46px;
+}
+}
+
+.section{
+    padding:70px 8%;
+}
+
+.section h2{
+    font-size:44px;
+    margin-bottom:16px;
+    text-align:center;
+}
+
+.section .sub{
+    text-align:center;
+    color:#9fbdd4;
+    max-width:640px;
+    margin:0 auto 45px;
+    font-size:17px;
+}
+
+/* ---------- ANIMAL / CAMERA SELECTORS ---------- */
+
+.animal-grid,.cam-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:18px;
+margin-top:40px;
+margin-bottom:50px;
+}
+
+.animal-card,.cam-card{
+background:#10253c;
+padding:25px;
+border-radius:18px;
+text-align:center;
+font-size:42px;
+cursor:pointer;
+transition:.3s;
+border:1px solid rgba(47,220,255,.15);
+}
+
+.animal-card h3,.cam-card h3{
+margin-top:10px;
+font-size:18px;
+color:white;
+}
+
+.animal-card:hover,.cam-card:hover{
+transform:translateY(-6px);
+background:#1b4368;
+}
+
+.animal-card.active,.cam-card.active{
+background:#2fdcff;
+color:black;
+}
+
+.animal-card.active h3,.cam-card.active h3{
+color:black;
+}
+
+.spec-box{
+background:#10253c;
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 30px rgba(47,220,255,.15);
+}
+
+.spec-box h2{
+text-align:center;
+margin-bottom:35px;
+color:#2fdcff;
+font-size:32px;
+}
+
+.spec-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.spec{
+background:#183650;
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+.spec h4{
+color:#2fdcff;
+margin-bottom:12px;
+font-size:14px;
+text-transform:uppercase;
+letter-spacing:.05em;
+}
+
+.spec p{
+font-size:17px;
+}
+
+/* ---------- FEATURES ---------- */
+
+.feat-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.feat-card{
+background:#10253c;
+padding:32px;
+border-radius:22px;
+text-align:center;
+border:1px solid rgba(47,220,255,.15);
+transition:.3s;
+}
+
+.feat-card:hover{
+transform:translateY(-6px);
+}
+
+.feat-icon{
+font-size:44px;
+margin-bottom:15px;
+}
+
+.feat-card h3{
+color:#2fdcff;
+margin-bottom:12px;
+font-size:19px;
+}
+
+.feat-card p{
+color:#b7cadb;
+font-size:15px;
+line-height:1.6;
+}
+
+/* ---------- SHOP ---------- */
+
+.shop-controls{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-bottom:40px;
+flex-wrap:wrap;
+}
+
+.shop-controls input,
+.shop-controls select{
+padding:15px 20px;
+border-radius:30px;
+border:none;
+background:#10253c;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.product-card{
+background:#10253c;
+border-radius:25px;
+padding:30px;
+text-align:center;
+transition:.3s;
+border:1px solid rgba(47,220,255,.15);
+}
+
+.product-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(47,220,255,.2);
+}
+
+.product-icon{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.product-card h3{
+color:#2fdcff;
+font-size:22px;
+}
+
+.product-card h4{
+font-size:28px;
+margin:20px;
+}
+
+.product-card ul{
+list-style:none;
+color:#b7cadb;
+line-height:28px;
+margin-bottom:20px;
+font-size:15px;
+}
+
+.product-card button{
+background:#2fdcff;
+border:none;
+padding:14px 30px;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+font-size:16px;
+transition:.3s;
+}
+
+.product-card button:hover{
+transform:scale(1.05);
+}
+
+/* ---------- CART ---------- */
+
+.cart-drawer{
+position:fixed;
+right:-420px;
+top:0;
+width:400px;
+height:100vh;
+background:#0b1d30;
+z-index:2000;
+padding:30px;
+transition:.4s;
+box-shadow:-10px 0 40px rgba(0,0,0,.5);
+overflow-y:auto;
+}
+
+.cart-drawer.open{
+right:0;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.cart-header h2{
+color:#2fdcff;
+}
+
+.cart-header button{
+background:none;
+border:none;
+color:white;
+font-size:25px;
+cursor:pointer;
+}
+
+.cart-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+z-index:1500;
+display:none;
+}
+
+.cart-overlay.show{
+display:block;
+}
+
+.cart-item{
+background:#173650;
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.cart-item h3{
+color:#2fdcff;
+}
+
+.cart-item button{
+margin-top:10px;
+background:#ff5c5c;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.cart-total{
+position:absolute;
+bottom:30px;
+left:30px;
+right:30px;
+background:#10253c;
+padding:20px;
+border-radius:20px;
+}
+
+.checkout-btn{
+width:100%;
+margin-top:15px;
+padding:15px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+}
+
+.empty{
+color:#9ab2c8;
+text-align:center;
+margin-top:50px;
+}
+
+@media(max-width:500px){
+.cart-drawer{width:100%;}
+}
+
+/* ---------- CHECKOUT ---------- */
+
+.checkout-section{
+padding:70px 8%;
+}
+
+.checkout-section h2{
+text-align:center;
+font-size:42px;
+margin-bottom:40px;
+}
+
+.checkout-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.checkout-form,
+.order-summary{
+background:#10253c;
+padding:35px;
+border-radius:25px;
+}
+
+.checkout-form h3{
+color:#2fdcff;
+margin-bottom:20px;
+}
+
+.checkout-form input,
+.checkout-form select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:12px;
+background:#183650;
+color:white;
+font-size:16px;
+}
+
+.field-error{
+color:#ff5c5c;
+font-size:14px;
+margin:-8px 0 12px;
+display:none;
+}
+
+.fake-payment{
+background:#183650;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.order-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.checkout-item{
+padding:15px;
+background:#183650;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.back-link{
+display:inline-block;
+margin-bottom:25px;
+color:#2fdcff;
+cursor:pointer;
+font-size:15px;
+}
+
+.confirmation{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#10253c;
+padding:45px;
+border-radius:25px;
+text-align:center;
+z-index:3000;
+box-shadow:0 0 50px rgba(47,220,255,.3);
+max-width:90%;
+}
+
+.confirmation h2{
+color:#2fdcff;
+margin-bottom:20px;
+}
+
+.confirmation button{
+margin-top:25px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* ---------- ACCOUNT / DASHBOARD ---------- */
+
+.account-section,
+.dashboard-section{
+padding:70px 8%;
+}
+
+.account-section h2,
+.dashboard-section h2{
+text-align:center;
+font-size:40px;
+margin-bottom:16px;
+}
+
+.account-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.login-card,
+.profile-card,
+.dashboard-card{
+background:#10253c;
+padding:35px;
+border-radius:25px;
+}
+
+.login-card h3,
+.profile-card h3,
+.dashboard-card h3{
+color:#2fdcff;
+margin-bottom:20px;
+}
+
+.login-card input{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:12px;
+background:#183650;
+color:white;
+}
+
+.login-card button,
+.profile-card button{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+cursor:pointer;
+font-weight:bold;
+}
+
+.profile-icon{
+font-size:70px;
+text-align:center;
+}
+
+.animal-edit-row{
+display:none;
+gap:10px;
+margin:15px 0;
+}
+
+.animal-edit-row.show{
+display:flex;
+}
+
+.animal-edit-row input{
+flex:1;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#183650;
+color:white;
+}
+
+.animal-edit-row button{
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#2fdcff;
+cursor:pointer;
+font-weight:bold;
+}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.dashboard-card{
+transition:.3s;
+}
+
+.dashboard-card:hover{
+transform:translateY(-6px);
+}
+
+.battery{
+height:25px;
+background:#07131f;
+border-radius:20px;
+overflow:hidden;
+margin:20px 0;
+}
+
+#batteryLevel{
+height:100%;
+width:85%;
+background:#2fdcff;
+}
+
+.online{
+color:#2fdcff;
+font-weight:bold;
+}
+
+/* ---------- GPS MAP ---------- */
+
+.map-section{
+padding:70px 8%;
+}
+
+.map-section h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+}
+
+.map-dashboard{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+.map-box{
+background:#10253c;
+padding:30px;
+border-radius:25px;
+}
+
+.grid-map{
+height:420px;
+border-radius:20px;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(90deg,rgba(47,220,255,.08) 1px,transparent 1px),
+linear-gradient(rgba(47,220,255,.08) 1px,transparent 1px);
+background-size:50px 50px;
+background-color:#07131f;
+border:2px solid #2fdcff;
+}
+
+.safe-zone{
+position:absolute;
+width:220px;
+height:220px;
+border-radius:50%;
+background:rgba(47,220,255,.15);
+border:2px dashed #2fdcff;
+left:140px;
+top:110px;
+}
+
+.animal-marker{
+position:absolute;
+font-size:42px;
+left:230px;
+top:200px;
+transition:left 1s linear, top 1s linear;
+filter:drop-shadow(0 0 15px #2fdcff);
+}
+
+.map-info{
+position:absolute;
+bottom:20px;
+left:20px;
+background:#10253c;
+padding:20px;
+border-radius:15px;
+}
+
+.tracking-panel{
+background:#10253c;
+padding:30px;
+border-radius:25px;
+}
+
+.tracking-panel h3{
+color:#2fdcff;
+margin-bottom:25px;
+}
+
+.tracking-card{
+background:#183650;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.tracking-panel button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+}
+
+.alert{
+color:#ff5252;
+font-weight:bold;
+}
+
+@media(max-width:900px){
+.map-dashboard{grid-template-columns:1fr;}
+}
+
+/* ---------- LIVE CAMERA VIEW ---------- */
+
+.live-dashboard{
+display:grid;
+grid-template-columns:1.4fr 1fr;
+gap:30px;
+}
+
+@media(max-width:900px){
+.live-dashboard{grid-template-columns:1fr;}
+}
+
+.live-screen{
+background:#10253c;
+padding:25px;
+border-radius:25px;
+}
+
+.live-badge{
+display:inline-flex;
+align-items:center;
+gap:8px;
+background:#07131f;
+padding:8px 16px;
+border-radius:30px;
+font-size:13px;
+margin-bottom:15px;
+}
+
+.live-badge .dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#ff5c5c;
+animation:blink 1.4s infinite;
+}
+
+@keyframes blink{
+0%,100%{opacity:1;}
+50%{opacity:.35;}
+}
+
+.live-frame{
+height:280px;
+border-radius:18px;
+background:
+linear-gradient(90deg,rgba(47,220,255,.08) 1px,transparent 1px),
+linear-gradient(rgba(47,220,255,.08) 1px,transparent 1px);
+background-size:40px 40px;
+background-color:#07131f;
+border:2px solid #2fdcff;
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.scan-line{
+position:absolute;
+left:0;
+right:0;
+height:2px;
+background:rgba(47,220,255,.6);
+box-shadow:0 0 12px rgba(47,220,255,.8);
+animation:scan 3s linear infinite;
+}
+
+@keyframes scan{
+0%{top:0;}
+100%{top:100%;}
+}
+
+.subject{
+font-size:70px;
+filter:drop-shadow(0 0 15px #2fdcff);
+}
+
+.live-info{
+margin-top:15px;
+color:#b7cadb;
+font-size:15px;
+}
+
+.live-log{
+background:#10253c;
+padding:30px;
+border-radius:25px;
+}
+
+.live-log h3{
+color:#2fdcff;
+margin-bottom:20px;
+}
+
+.log-item{
+background:#183650;
+padding:16px;
+border-radius:15px;
+margin-bottom:12px;
+font-size:15px;
+}
+
+.log-item span{
+color:#9fbdd4;
+float:right;
+font-size:13px;
+}
+
+.live-log button{
+width:100%;
+margin-top:10px;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ---------- HEALTH ---------- */
+
+.health-section{
+padding:70px 8%;
+}
+
+.health-section h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+}
+
+.health-dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+}
+
+.health-card{
+background:#10253c;
+padding:30px;
+border-radius:25px;
+text-align:center;
+}
+
+.health-card h3{
+color:#2fdcff;
+margin-bottom:20px;
+}
+
+.health-number{
+font-size:42px;
+font-weight:bold;
+margin:20px;
+}
+
+.progress{
+height:25px;
+background:#07131f;
+border-radius:20px;
+overflow:hidden;
+}
+
+#activityBar{
+height:100%;
+width:87%;
+background:#2fdcff;
+}
+
+.ai-panel{
+margin-top:40px;
+background:#10253c;
+padding:40px;
+border-radius:25px;
+text-align:center;
+}
+
+.ai-panel h2{
+color:#2fdcff;
+}
+
+.ai-panel p{
+font-size:20px;
+margin:25px;
+color:#c5d9e8;
+}
+
+.ai-panel button{
+background:#2fdcff;
+border:none;
+padding:15px 35px;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.health-history{
+margin-top:50px;
+}
+
+.history-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.history-grid div{
+background:#183650;
+padding:25px;
+border-radius:20px;
+text-align:center;
+}
+
+/* ---------- APP CENTER ---------- */
+
+.app-section{
+padding:70px 8%;
+}
+
+.app-section h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+}
+
+.app-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.notification-panel,
+.settings-panel,
+.theme-panel{
+background:#10253c;
+padding:35px;
+border-radius:25px;
+}
+
+.notification-panel h3,
+.settings-panel h3,
+.theme-panel h3{
+color:#2fdcff;
+margin-bottom:25px;
+}
+
+.notification{
+background:#183650;
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.notification-panel button,
+.theme-panel button{
+background:#2fdcff;
+border:none;
+padding:14px 30px;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.setting{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#183650;
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.setting button{
+background:#2fdcff;
+border:none;
+padding:8px 18px;
+border-radius:20px;
+cursor:pointer;
+}
+
+.fence-note{
+color:#2fdcff;
+font-size:14px;
+line-height:1.5;
+margin-top:5px;
+display:none;
+}
+
+.light-mode{
+background:#eaf7ff;
+color:#07131f;
+}
+
+.light-mode .notification-panel,
+.light-mode .settings-panel,
+.light-mode .theme-panel,
+.light-mode .notification,
+.light-mode .setting{
+background:white;
+}
+
+/* ---------- CONTACT / WORKFLOW ---------- */
+
+.contact-box{
+background:#10253c;
+padding:40px;
+border-radius:25px;
+max-width:700px;
+margin:0 auto 70px;
+}
+
+.contact-box h3{
+color:#2fdcff;
+margin-bottom:10px;
+font-size:24px;
+}
+
+.contact-sub{
+color:#9fbdd4;
+font-size:15px;
+margin-bottom:25px;
+}
+
+.contact-box input,
+.contact-box textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:12px;
+background:#183650;
+color:white;
+font-size:15px;
+resize:vertical;
+min-height:100px;
+font-family:'Poppins',sans-serif;
+}
+
+.contact-box button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:30px;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+}
+
+.workflow-trace{
+margin-top:20px;
+}
+
+.trace-step{
+opacity:0;
+transform:translateY(6px);
+transition:.3s;
+background:#183650;
+padding:12px 16px;
+border-radius:10px;
+margin-bottom:8px;
+font-size:14px;
+color:#c5d9e8;
+}
+
+.trace-step.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.ai-reply-box{
+margin-top:15px;
+background:#0f2a3d;
+border:1px solid rgba(47,220,255,.4);
+padding:20px;
+border-radius:15px;
+display:none;
+font-size:15px;
+line-height:1.6;
+color:#e4f2fb;
+}
+
+.workflow-note{
+text-align:center;
+color:#7895aa;
+font-size:13px;
+font-style:italic;
+margin-top:-45px;
+margin-bottom:70px;
+}
+
+/* ---------- REVIEWS ---------- */
+
+.review-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.review-card{
+background:#10253c;
+padding:30px;
+border-radius:25px;
+transition:.3s;
+}
+
+.review-card:hover{
+transform:translateY(-8px);
+}
+
+.review-card .stars{
+color:#2fdcff;
+font-size:22px;
+margin:10px 0;
+}
+
+.review-card p{
+color:#c5d9e8;
+font-size:15px;
+line-height:1.6;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq{
+background:#10253c;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+cursor:pointer;
+max-width:800px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.faq h3{
+color:#2fdcff;
+font-size:18px;
+}
+
+.faq p{
+display:none;
+margin-top:15px;
+color:#c5d9e8;
+font-size:15px;
+line-height:1.6;
+}
+
+/* ---------- LANGUAGE ---------- */
+
+.language-box{
+text-align:center;
+margin-top:20px;
+}
+
+.language-box select{
+padding:15px 30px;
+border-radius:30px;
+background:#10253c;
+color:white;
+border:none;
+font-size:16px;
+}
+
+/* ---------- FOOTER AREA (global) ---------- */
+
+.download-section,
+.newsletter{
+padding:70px 8%;
+text-align:center;
+}
+
+.download-section h2,
+.newsletter h2{
+font-size:40px;
+color:#2fdcff;
+margin-bottom:25px;
+}
+
+.download-section p,
+.newsletter p{
+font-size:18px;
+color:#bfd3e4;
+max-width:650px;
+margin:0 auto;
+}
+
+.download-buttons{
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.download-buttons button{
+padding:18px 35px;
+border:none;
+border-radius:35px;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+}
+
+.app-message{
+margin-top:25px;
+color:#2fdcff;
+display:none;
+font-size:16px;
+}
+
+.email-box{
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.email-box input{
+padding:16px 25px;
+border-radius:30px;
+border:none;
+background:#10253c;
+color:white;
+width:300px;
+}
+
+.email-box button{
+padding:16px 30px;
+border-radius:30px;
+border:none;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+}
+
+#subscribeMessage{
+margin-top:15px;
+color:#2fdcff;
+}
+
+footer{
+background:#030b13;
+padding:50px;
+text-align:center;
+}
+
+.footer-logo{
+font-size:40px;
+font-weight:bold;
+color:#2fdcff;
+}
+
+.footer-logo span{
+color:white;
+}
+
+.footer-links{
+margin:30px;
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.footer-links a{
+color:white;
+text-decoration:none;
+cursor:pointer;
+}
+
+.footer-links a:hover{
+color:#2fdcff;
+}
+
+.demo{
+margin-top:15px;
+font-size:14px;
+color:#7895aa;
+}
+
+/* ---------- MOBILE NAV ---------- */
+
+.mobile-nav{
+display:none;
+}
+
+@media(max-width:700px){
+.mobile-nav{
+display:flex;
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#10253c;
+padding:10px;
+justify-content:space-around;
+z-index:4000;
+}
+.mobile-nav button{
+background:none;
+border:none;
+color:white;
+font-size:14px;
+cursor:pointer;
+}
+}
+
+/* ---------- CHAT WIDGET ---------- */
+
+.chat-widget{
+position:fixed;
+bottom:95px;
+right:25px;
+z-index:5000;
+}
+
+@media(max-width:700px){
+.chat-widget{bottom:85px;}
+}
+
+.chat-toggle{
+width:60px;
+height:60px;
+border-radius:50%;
+background:#2fdcff;
+font-size:26px;
+box-shadow:0 4px 20px rgba(47,220,255,.4);
+cursor:pointer;
+border:none;
+}
+
+.chat-panel{
+display:none;
+flex-direction:column;
+position:absolute;
+bottom:75px;
+right:0;
+width:320px;
+max-height:460px;
+background:#10253c;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,.5);
+overflow:hidden;
+}
+
+.chat-panel.open{
+display:flex;
+}
+
+.chat-header{
+background:#183650;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:#2fdcff;
+font-weight:bold;
+}
+
+.chat-header button{
+background:none;
+border:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+.chat-messages{
+flex:1;
+overflow-y:auto;
+padding:15px;
+display:flex;
+flex-direction:column;
+gap:10px;
+max-height:260px;
+}
+
+.chat-msg{
+padding:10px 14px;
+border-radius:14px;
+font-size:14px;
+max-width:80%;
+line-height:1.4;
+}
+
+.chat-msg.bot{
+background:#183650;
+align-self:flex-start;
+}
+
+.chat-msg.user{
+background:#2fdcff;
+color:#000;
+align-self:flex-end;
+}
+
+.chat-input-row{
+display:flex;
+gap:8px;
+padding:12px;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.chat-input-row input{
+flex:1;
+padding:10px 12px;
+border-radius:10px;
+border:none;
+background:#183650;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+
+.chat-input-row button{
+padding:10px 16px;
+border-radius:10px;
+border:none;
+background:#2fdcff;
+font-weight:bold;
+cursor:pointer;
+}
+
+.chat-demo-note{
+font-size:11px;
+color:#7895aa;
+text-align:center;
+padding:6px 10px 12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">Pulse<span>.</span></div>
+
+<ul>
+<li><a class="nav-link active-link" data-page="home" onclick="showPage('home')">Home</a></li>
+<li><a class="nav-link" data-page="collars" onclick="showPage('collars')">Collars</a></li>
+<li><a class="nav-link" data-page="cameras" onclick="showPage('cameras')">Cameras</a></li>
+<li><a class="nav-link" data-page="shop" onclick="showPage('shop')">Shop</a></li>
+<li><a class="nav-link" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</a></li>
+<li><a class="nav-link" data-page="support" onclick="showPage('support')">Support</a></li>
+</ul>
+
+<button class="cart-btn" onclick="openCart()">
+🛒 Cart (<span id="navCartCount">0</span>)
+</button>
+
+</nav>
+
+<script>
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page-"+id).classList.add("active");
+document.querySelectorAll(".nav-link").forEach(a=>a.classList.remove("active-link"));
+let link=document.querySelector('.nav-link[data-page="'+id+'"]');
+if(link){link.classList.add("active-link");}
+window.scrollTo(0,0);
+}
+
+</script>
+
+<main>
+
+<!-- ===================================================== -->
+<!-- PAGE: HOME -->
+<!-- ===================================================== -->
+
+<div class="page active" id="page-home">
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>
+Track them.<br>
+<span>Watch them.</span>
+</h1>
+
+<p>
+Pulse collars track location and health. Pulse cameras show you what's
+happening in real time. One app, every creature you're responsible for.
+</p>
+
+<div class="buttons">
+<button class="primary" onclick="showPage('shop')">Shop Now</button>
+<button class="secondary" onclick="showPage('collars')">Find Your Fit</button>
+</div>
+
+</div>
+
+<div class="hero-image"></div>
+
+</section>
+
+<section class="section">
+
+<h2>Every Pulse Device Includes</h2>
+<p class="sub">Collar or camera, the underlying system doesn't change.</p>
+
+<div class="feat-grid">
+
+<div class="feat-card"><div class="feat-icon">📍</div><h3>GPS + Geofence</h3><p>Live location with a boundary you draw yourself — an alert fires the moment it's crossed.</p></div>
+<div class="feat-card"><div class="feat-icon">🌙</div><h3>Night Vision</h3><p>Infrared sensors on every camera pick up movement well after dark.</p></div>
+<div class="feat-card"><div class="feat-icon">🤖</div><h3>AI Animal Detection</h3><p>Tells the difference between your dog, a raccoon, and a falling leaf.</p></div>
+<div class="feat-card"><div class="feat-icon">📲</div><h3>Live Streaming</h3><p>Open the app any time for a live feed or a heart rate reading, wherever the device is.</p></div>
+<div class="feat-card"><div class="feat-icon">🌧</div><h3>Weatherproof</h3><p>Outdoor collars and cameras alike are rated for rain, dust, and temperature swings.</p></div>
+<div class="feat-card"><div class="feat-icon">🔋</div><h3>Battery That Lasts</h3><p>From a 6-hour collar cam to a 90-day livestock collar, built for how long you're actually gone.</p></div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PAGE: COLLARS -->
+<!-- ===================================================== -->
+
+<div class="page" id="page-collars">
+
+<section class="section">
+
+<h2>Choose Your Animal</h2>
+<p class="sub">Every Pulse collar shares the same GPS and health core — pick an animal to see what changes.</p>
+
+<div class="animal-grid">
+
+<div class="animal-card active" onclick="selectAnimal('dog',this)">🐶<h3>Dog</h3></div>
+<div class="animal-card" onclick="selectAnimal('cat',this)">🐱<h3>Cat</h3></div>
+<div class="animal-card" onclick="selectAnimal('horse',this)">🐴<h3>Horse</h3></div>
+<div class="animal-card" onclick="selectAnimal('cattle',this)">🐄<h3>Cattle</h3></div>
+<div class="animal-card" onclick="selectAnimal('goat',this)">🐐<h3>Goat</h3></div>
+<div class="animal-card" onclick="selectAnimal('sheep',this)">🐑<h3>Sheep</h3></div>
+<div class="animal-card" onclick="selectAnimal('rabbit',this)">🐰<h3>Rabbit</h3></div>
+<div class="animal-card" onclick="selectAnimal('hamster',this)">🐹<h3>Hamster</h3></div>
+<div class="animal-card" onclick="selectAnimal('parrot',this)">🦜<h3>Parrot</h3></div>
+<div class="animal-card" onclick="selectAnimal('duck',this)">🦆<h3>Duck</h3></div>
+<div class="animal-card" onclick="selectAnimal('pig',this)">🐷<h3>Pig</h3></div>
+<div class="animal-card" onclick="selectAnimal('alpaca',this)">🦙<h3>Alpaca</h3></div>
+
+</div>
+
+<div class="spec-box">
+
+<h2 id="animalName">Dog Smart Collar</h2>
+
+<div class="spec-grid">
+<div class="spec"><h4>Weight</h4><p id="weight">5–120 lb</p></div>
+<div class="spec"><h4>Battery</h4><p id="battery">30 Days</p></div>
+<div class="spec"><h4>GPS</h4><p id="gps">Precision GPS</p></div>
+<div class="spec"><h4>Waterproof</h4><p id="water">IP68</p></div>
+<div class="spec"><h4>AI Health</h4><p id="health">Included</p></div>
+<div class="spec"><h4>Price</h4><p id="price">$149</p></div>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+const animalData={
+dog:{name:"Dog Smart Collar",weight:"5–120 lb",battery:"30 Days",gps:"Precision GPS",water:"IP68",health:"Included",price:"$149"},
+cat:{name:"Cat Smart Collar",weight:"4–25 lb",battery:"35 Days",gps:"Indoor + Outdoor",water:"IP67",health:"Included",price:"$129"},
+horse:{name:"Horse Smart Collar",weight:"600–1800 lb",battery:"60 Days",gps:"Long Range GPS",water:"IP68",health:"Advanced",price:"$399"},
+cattle:{name:"Cattle Smart Collar",weight:"700–2200 lb",battery:"90 Days",gps:"Ranch GPS",water:"IP68",health:"Herd Analytics",price:"$349"},
+goat:{name:"Goat Smart Collar",weight:"40–250 lb",battery:"45 Days",gps:"Field GPS",water:"IP68",health:"Included",price:"$179"},
+sheep:{name:"Sheep Smart Collar",weight:"50–300 lb",battery:"45 Days",gps:"Field GPS",water:"IP68",health:"Included",price:"$179"},
+rabbit:{name:"Rabbit Smart Collar",weight:"2–15 lb",battery:"25 Days",gps:"Mini GPS",water:"Splash Resistant",health:"Included",price:"$99"},
+hamster:{name:"Hamster Smart Collar",weight:"0.1–0.5 lb",battery:"14 Days",gps:"Indoor Beacon",water:"Indoor Only",health:"Activity Tracking",price:"$69"},
+parrot:{name:"Parrot Smart Collar",weight:"0.2–3 lb",battery:"20 Days",gps:"Flight Tracking",water:"Splash Resistant",health:"Included",price:"$89"},
+duck:{name:"Duck Smart Collar",weight:"2–15 lb",battery:"18 Days",gps:"Mini GPS",water:"Waterproof",health:"Included",price:"$79"},
+pig:{name:"Pig Smart Collar",weight:"20–700 lb",battery:"50 Days",gps:"Farm GPS",water:"IP68",health:"Included",price:"$229"},
+alpaca:{name:"Alpaca Smart Collar",weight:"100–200 lb",battery:"55 Days",gps:"Long Range",water:"IP68",health:"Included",price:"$279"}
+};
+
+function selectAnimal(animal,card){
+document.querySelectorAll(".animal-card").forEach(c=>c.classList.remove("active"));
+card.classList.add("active");
+const a=animalData[animal];
+document.getElementById("animalName").innerHTML=a.name;
+document.getElementById("weight").innerHTML=a.weight;
+document.getElementById("battery").innerHTML=a.battery;
+document.getElementById("gps").innerHTML=a.gps;
+document.getElementById("water").innerHTML=a.water;
+document.getElementById("health").innerHTML=a.health;
+document.getElementById("price").innerHTML=a.price;
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- PAGE: CAMERAS -->
+<!-- ===================================================== -->
+
+<div class="page" id="page-cameras">
+
+<section class="section">
+
+<h2>Pick Where The Camera Lives</h2>
+<p class="sub">Same night vision and motion AI in every camera — the housing and range change to fit the job.</p>
+
+<div class="cam-grid">
+
+<div class="cam-card active" onclick="selectCam('indoor',this)">🏠<h3>Indoor Pet Cam</h3></div>
+<div class="cam-card" onclick="selectCam('collar',this)">🐕<h3>Collar Cam</h3></div>
+<div class="cam-card" onclick="selectCam('yard',this)">🌳<h3>Yard &amp; Barn Cam</h3></div>
+<div class="cam-card" onclick="selectCam('trail',this)">🌲<h3>Trail Cam</h3></div>
+<div class="cam-card" onclick="selectCam('ranch',this)">🐄<h3>Ranch Cam</h3></div>
+
+</div>
+
+<div class="spec-box">
+
+<h2 id="camName">Pulse Cam Mini</h2>
+
+<div class="spec-grid">
+<div class="spec"><h4>Best For</h4><p id="camFor">Cats &amp; small dogs, indoors</p></div>
+<div class="spec"><h4>Field of View</h4><p id="camFov">130°</p></div>
+<div class="spec"><h4>Night Vision</h4><p id="camNight">Yes, 8m range</p></div>
+<div class="spec"><h4>Power</h4><p id="camPower">Plug-in, all day</p></div>
+<div class="spec"><h4>Storage</h4><p id="camStorage">7-day cloud rolling</p></div>
+<div class="spec"><h4>Price</h4><p id="camPrice">$89</p></div>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+const camData={
+indoor:{name:"Pulse Cam Mini",for:"Cats &amp; small dogs, indoors",fov:"130°",night:"Yes, 8m range",power:"Plug-in, all day",storage:"7-day cloud rolling",price:"$89"},
+collar:{name:"Pulse Cam Collar",for:"Any dog or cat, worn on the collar",fov:"110°, first-person view",night:"Yes, 5m range",power:"6-hour battery per charge",storage:"On-device + app sync",price:"$119"},
+yard:{name:"Pulse Cam Yard",for:"Yards, barns, and paddocks",fov:"160°, weatherproof housing",night:"Yes, 15m range",power:"Plug-in or battery pack",storage:"30-day cloud rolling",price:"$149"},
+trail:{name:"Pulse Cam Trail",for:"Wildlife and open pasture edges",fov:"120°, motion-triggered",night:"Yes, 20m infrared",power:"Battery, up to 4 months",storage:"SD card + weekly cloud sync",price:"$159"},
+ranch:{name:"Pulse Cam Ranch",for:"Multi-camera farm &amp; herd monitoring",fov:"170°, wide-field array",night:"Yes, 25m range",power:"Solar-assisted, always on",storage:"90-day cloud rolling",price:"$249"}
+};
+
+function selectCam(key,card){
+document.querySelectorAll(".cam-card").forEach(c=>c.classList.remove("active"));
+card.classList.add("active");
+const c=camData[key];
+document.getElementById("camName").innerHTML=c.name;
+document.getElementById("camFor").innerHTML=c.for;
+document.getElementById("camFov").innerHTML=c.fov;
+document.getElementById("camNight").innerHTML=c.night;
+document.getElementById("camPower").innerHTML=c.power;
+document.getElementById("camStorage").innerHTML=c.storage;
+document.getElementById("camPrice").innerHTML=c.price;
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- PAGE: SHOP -->
+<!-- ===================================================== -->
+
+<div class="page" id="page-shop">
+
+<section class="section">
+
+<h2>Shop Pulse</h2>
+<p class="sub">Add anything to see how checkout works — this is a demo store, so no real order goes through.</p>
+
+<div class="shop-controls">
+
+<input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
+
+<select id="categoryFilter" onchange="filterProducts()">
+<option value="all">All Products</option>
+<option value="collar">Collars</option>
+<option value="camera">Cameras</option>
+</select>
+
+<select id="animalFilter" onchange="filterProducts()">
+<option value="all">All Animals</option>
+<option value="dog">Dog</option>
+<option value="cat">Cat</option>
+<option value="horse">Horse</option>
+<option value="farm">Farm &amp; Livestock</option>
+<option value="small">Small Pets</option>
+<option value="working">Working Animals</option>
+<option value="wildlife">Wildlife</option>
+</select>
+
+</div>
+
+<div class="product-grid" id="productGrid">
+
+<div class="product-card" data-category="collar" data-animal="dog">
+<div class="product-icon">🐶</div><h3>Pulse Companion</h3><p>For dogs and cats</p><h4>$149</h4>
+<ul><li>GPS Tracking</li><li>30 Day Battery</li><li>AI Health Alerts</li></ul>
+<button onclick="addToCart('Pulse Companion',149)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="collar" data-animal="cat">
+<div class="product-icon">🐱</div><h3>Pulse Mini</h3><p>Small animal edition</p><h4>$99</h4>
+<ul><li>Lightweight Design</li><li>Activity Tracking</li><li>Indoor GPS</li></ul>
+<button onclick="addToCart('Pulse Mini',99)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="collar" data-animal="working">
+<div class="product-icon">🐕‍🦺</div><h3>Pulse K9 Pro</h3><p>Working dog system</p><h4>$249</h4>
+<ul><li>Long Range GPS</li><li>Training Mode</li><li>Emergency Alerts</li></ul>
+<button onclick="addToCart('Pulse K9 Pro',249)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="collar" data-animal="horse">
+<div class="product-icon">🐴</div><h3>Pulse Field</h3><p>Horse and livestock collar</p><h4>$399</h4>
+<ul><li>Farm Mapping</li><li>90 Day Battery</li><li>Herd Monitoring</li></ul>
+<button onclick="addToCart('Pulse Field',399)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="collar" data-animal="farm">
+<div class="product-icon">🐄</div><h3>Pulse Ranch</h3><p>Large animal tracking</p><h4>$349</h4>
+<ul><li>Ranch GPS</li><li>Weather Resistant</li><li>Animal Groups</li></ul>
+<button onclick="addToCart('Pulse Ranch',349)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="collar" data-animal="small">
+<div class="product-icon">🐹</div><h3>Pulse Tiny</h3><p>Small pet tracker</p><h4>$69</h4>
+<ul><li>Activity Monitor</li><li>Mini Sensor</li><li>Safe Lightweight Build</li></ul>
+<button onclick="addToCart('Pulse Tiny',69)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="camera" data-animal="cat">
+<div class="product-icon">🏠</div><h3>Pulse Cam Mini</h3><p>Indoor pet camera</p><h4>$89</h4>
+<ul><li>Two-way audio</li><li>Night vision, 8m</li><li>Motion alerts</li></ul>
+<button onclick="addToCart('Pulse Cam Mini',89)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="camera" data-animal="dog">
+<div class="product-icon">🐕</div><h3>Pulse Cam Collar</h3><p>First-person collar camera</p><h4>$119</h4>
+<ul><li>Clips onto any collar</li><li>6-hour recording</li><li>Shockproof housing</li></ul>
+<button onclick="addToCart('Pulse Cam Collar',119)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="camera" data-animal="farm">
+<div class="product-icon">🌳</div><h3>Pulse Cam Yard</h3><p>Weatherproof yard &amp; barn camera</p><h4>$149</h4>
+<ul><li>160° wide view</li><li>Night vision, 15m</li><li>30-day cloud storage</li></ul>
+<button onclick="addToCart('Pulse Cam Yard',149)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="camera" data-animal="wildlife">
+<div class="product-icon">🌲</div><h3>Pulse Cam Trail</h3><p>Motion-triggered wildlife camera</p><h4>$159</h4>
+<ul><li>4-month battery life</li><li>Infrared, 20m range</li><li>SD card + cloud sync</li></ul>
+<button onclick="addToCart('Pulse Cam Trail',159)">Add To Cart</button>
+</div>
+
+<div class="product-card" data-category="camera" data-animal="farm">
+<div class="product-icon">🐄</div><h3>Pulse Cam Ranch</h3><p>Multi-camera herd monitoring</p><h4>$249</h4>
+<ul><li>Solar-assisted power</li><li>90-day cloud storage</li><li>Herd-wide coverage</li></ul>
+<button onclick="addToCart('Pulse Cam Ranch',249)">Add To Cart</button>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+function searchProducts(){
+let input=document.getElementById("searchBox").value.toLowerCase();
+document.querySelectorAll(".product-card").forEach(card=>{
+let text=card.innerText.toLowerCase();
+card.style.display = text.includes(input) ? "block" : "none";
+});
+}
+
+function filterProducts(){
+let category=document.getElementById("categoryFilter").value;
+let animal=document.getElementById("animalFilter").value;
+
+document.querySelectorAll(".product-card").forEach(card=>{
+let matchesCategory = (category==="all" || card.dataset.category===category);
+let matchesAnimal = (animal==="all" || card.dataset.animal===animal);
+card.style.display = (matchesCategory && matchesAnimal) ? "block" : "none";
+});
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- PAGE: CHECKOUT (reached via cart, not in nav) -->
+<!-- ===================================================== -->
+
+<div class="page" id="page-checkout">
+
+<section class="checkout-section">
+
+<a class="back-link" onclick="showPage('shop')">← Back to Shop</a>
+
+<h2>Secure Checkout</h2>
+
+<div class="checkout-container">
+
+<div class="checkout-form">
+
+<h3>Customer Information</h3>
+
+<input type="text" id="customerName" placeholder="Full Name">
+<p id="nameError" class="field-error"></p>
+
+<input type="email" id="customerEmail" placeholder="Email Address">
+<input type="text" id="customerAddress" placeholder="Shipping Address">
+
+<select id="shipping">
+<option value="10">Standard Shipping - $10</option>
+<option value="25">Express Shipping - $25</option>
+<option value="50">Overnight Shipping - $50</option>
+</select>
+
+<h3>Payment</h3>
+
+<div class="fake-payment">
+<p>💳 Payment Demo</p>
+<input placeholder="Card Number">
+<input placeholder="MM / YY">
+<input placeholder="CVV">
+</div>
+
+<button onclick="placeOrder()" class="order-btn">Place Order</button>
+
+</div>
+
+<div class="order-summary">
+<h3>Order Summary</h3>
+<div id="checkoutItems">No items yet</div>
+<h2>Total: $<span id="checkoutTotal">0</span></h2>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PAGE: DASHBOARD -->
+<!-- ===================================================== -->
+
+<div class="page" id="page-dashboard">
+
+<section class="account-section">
+
+<h2>Pulse Account</h2>
+
+<div class="account-grid">
+
+<div class="login-card">
+<h3>🔐 Login</h3>
+<input id="loginEmail" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<p id="loginMessage"></p>
+</div>
+
+<div class="profile-card">
+<h3>👤 Profile</h3>
+<div class="profile-icon">🐾</div>
+<h3 id="username">Guest User</h3>
+<p>Premium Collar Owner</p>
+<div id="animalEditRow" class="animal-edit-row">
+<input id="animalNameInput" placeholder="Animal's name (e.g. Buddy - Dog)">
+<button onclick="saveAnimalName()">Save</button>
+</div>
+<button onclick="editProfile()">Edit Profile</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2>Pulse Dashboard</h2>
+<p class="sub">Live status for every collar and camera on your account.</p>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card"><h3>📍 Location</h3><p id="location">Farm Zone A</p></div>
+<div class="dashboard-card"><h3>🔋 Battery</h3><div class="battery"><div id="batteryLevel"></div></div><p>85% Remaining</p></div>
+<div class="dashboard-card"><h3>❤️ Health</h3><p>Heart Rate: <span id="heart">72 BPM</span></p><p>Temperature: 38°C</p></div>
+<div class="dashboard-card"><h3>🏃 Activity</h3><p>Steps: 12,430</p><p>Active Time: 4.2 Hours</p></div>
+<div class="dashboard-card"><h3>🛰 GPS &amp; Camera Signal</h3><p class="online">● Connected</p></div>
+<div class="dashboard-card"><h3>🐶 Current Animal</h3><p id="currentAnimal">Buddy - Dog</p></div>
+
+</div>
+
+</section>
+
+<section class="map-section">
+
+<h2>Live GPS Tracking</h2>
+
+<div class="map-dashboard">
+
+<div class="map-box">
+<div class="grid-map">
+<div class="safe-zone"></div>
+<div class="animal-marker" id="marker">🐶</div>
+<div class="map-info">
+<h3>Pulse GPS</h3>
+<p>Status: <span class="online">Connected</span></p>
+<p>Location: Farm Area A</p>
+<p>Accuracy: 3 meters</p>
+</div>
+</div>
+</div>
+
+<div class="tracking-panel">
+<h3>🛰 Tracking Data</h3>
+<div class="tracking-card">📍 Current Zone<br>Farm Area A</div>
+<div class="tracking-card">🚶 Distance Today<br>8.4 miles</div>
+<div class="tracking-card">⏱ Active Time<br>5 Hours</div>
+<div class="tracking-card">🔔 Alerts<br><span id="alertStatus">No Alerts</span></div>
+<button onclick="testEscape()">Test Escape Alert</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>What The Camera App Shows You</h2>
+<p class="sub">A live feed, motion history, and a running log — the same view for every camera on your account.</p>
+
+<div class="live-dashboard">
+
+<div class="live-screen">
+<div class="live-badge"><span class="dot"></span> LIVE — Barn Cam 1</div>
+<div class="live-frame">
+<div class="scan-line"></div>
+<div class="subject" id="subject">🐴</div>
+</div>
+<div class="live-info">
+<p>Motion detected: <span id="motionTime">2 min ago</span></p>
+<p>Night vision: <span class="online">Active</span></p>
+</div>
+</div>
+
+<div class="live-log">
+<h3>🔔 Recent Motion Events</h3>
+<div class="log-item">🐴 Horse near the gate — <span>4:12 PM</span></div>
+<div class="log-item">🐕 Dog crossed the yard — <span>3:47 PM</span></div>
+<div class="log-item">🦝 Unrecognized animal — <span>1:05 AM</span></div>
+<button onclick="simulateMotion()">Simulate Motion Event</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="health-section">
+
+<h2>❤️ Pulse Health Center</h2>
+
+<div class="health-dashboard">
+
+<div class="health-card"><h3>❤️ Heart Rate</h3><div class="health-number"><span id="heartRate">72</span> BPM</div><p>Normal Range</p></div>
+<div class="health-card"><h3>🌡 Temperature</h3><div class="health-number">38.2°C</div><p>Healthy</p></div>
+<div class="health-card"><h3>🏃 Activity Score</h3><div class="progress"><div id="activityBar"></div></div><p>87% Daily Goal</p></div>
+<div class="health-card"><h3>😴 Sleep Tracking</h3><div class="health-number">8.4 Hours</div><p>Good Rest</p></div>
+
+</div>
+
+<div class="ai-panel">
+<h2>🤖 Pulse AI Assistant</h2>
+<p id="aiMessage">Analyzing animal data...</p>
+<button onclick="runAI()">Run Health Check</button>
+</div>
+
+<div class="health-history">
+<h2>Health History</h2>
+<div class="history-grid">
+<div>📅 Today<br>Heart rate stable</div>
+<div>📅 Yesterday<br>Activity increased</div>
+<div>📅 Last Week<br>No health issues</div>
+</div>
+</div>
+
+</section>
+
+<section class="app-section">
+
+<h2>📱 Pulse App Center</h2>
+
+<div class="app-grid">
+
+<div class="notification-panel">
+<h3>🔔 Notifications</h3>
+<div class="notification" id="notice1">🐾 Buddy entered safe zone</div>
+<div class="notification">🔋 Battery is above 80%</div>
+<div class="notification">❤️ Health check completed</div>
+<button onclick="newAlert()">Create Alert</button>
+</div>
+
+<div class="settings-panel">
+<h3>⚙️ Device Controls</h3>
+
+<div class="setting">
+<span>LED Light</span>
+<button onclick="toggleLED()" id="ledButton">ON</button>
+</div>
+
+<div class="setting">
+<span>Sound Alerts</span>
+<button onclick="toggleSound()" id="soundButton">ON</button>
+</div>
+
+<div class="setting">
+<span>GPS Tracking</span>
+<button onclick="toggleGPS()" id="gpsButton">ACTIVE</button>
+</div>
+
+<div class="setting">
+<span>Night Vision</span>
+<button onclick="toggleNightVision()" id="nightVisionButton">ON</button>
+</div>
+
+<div class="setting">
+<span>Safe Zone</span>
+<button onclick="changeFence()">EDIT</button>
+</div>
+
+<p id="fenceNote" class="fence-note"></p>
+
+</div>
+
+<div class="theme-panel">
+<h3>🎨 Appearance</h3>
+<p>Change Pulse theme</p>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+function loginUser(){
+let email=document.getElementById("loginEmail").value.trim();
+if(email===""){
+document.getElementById("loginMessage").innerHTML="Enter an email";
+return;
+}
+document.getElementById("username").innerHTML=email.split("@")[0];
+document.getElementById("loginMessage").innerHTML="Login successful!";
+}
+
+function editProfile(){
+document.getElementById("animalEditRow").classList.add("show");
+document.getElementById("animalNameInput").focus();
+}
+
+function saveAnimalName(){
+let val=document.getElementById("animalNameInput").value.trim();
+if(val){
+document.getElementById("currentAnimal").innerHTML=val;
+}
+document.getElementById("animalEditRow").classList.remove("show");
+document.getElementById("animalNameInput").value="";
+}
+
+let heartRate=72;
+
+setInterval(()=>{
+heartRate+=Math.floor(Math.random()*3-1);
+let heartEl=document.getElementById("heart");
+if(heartEl){heartEl.innerHTML=heartRate+" BPM";}
+},3000);
+
+function testEscape(){
+let alertBox=document.getElementById("alertStatus");
+alertBox.innerHTML="⚠ Animal Left Safe Zone!";
+alertBox.classList.add("alert");
+setTimeout(()=>{
+alertBox.innerHTML="No Alerts";
+alertBox.classList.remove("alert");
+},5000);
+}
+
+let markerX=230;
+let markerY=200;
+
+setInterval(()=>{
+markerX+=10;
+markerY-=5;
+if(markerX>320){markerX=90;}
+let marker=document.getElementById("marker");
+if(marker){
+marker.style.left=markerX+"px";
+marker.style.top=markerY+"px";
+}
+},3000);
+
+const subjects=["🐴","🐕","🐄","🐐","🦝"];
+
+function simulateMotion(){
+let icon=subjects[Math.floor(Math.random()*subjects.length)];
+document.getElementById("subject").innerHTML=icon;
+document.getElementById("motionTime").innerHTML="just now";
+
+let log=document.querySelector(".live-log");
+let newItem=document.createElement("div");
+newItem.className="log-item";
+newItem.innerHTML=icon+" Motion detected — <span>just now</span>";
+log.insertBefore(newItem, log.querySelector("button"));
+}
+
+let healthMessages=[
+"Your animal is healthy and active today 🐾",
+"Activity levels are slightly lower. Consider more exercise.",
+"Hydration looks normal. No concerns detected.",
+"AI detected excellent sleep quality.",
+"Temperature and heart rate are within normal ranges."
+];
+
+function runAI(){
+let random=Math.floor(Math.random()*healthMessages.length);
+document.getElementById("aiMessage").innerHTML=healthMessages[random];
+}
+
+setInterval(()=>{
+let heart=70+Math.floor(Math.random()*8);
+let heartRateEl=document.getElementById("heartRate");
+if(heartRateEl){heartRateEl.innerHTML=heart;}
+},3000);
+
+let led=true;
+let sound=true;
+let gpsActive=true;
+let nightVision=true;
+
+function toggleLED(){
+led=!led;
+document.getElementById("ledButton").innerHTML=led ? "ON" : "OFF";
+}
+
+function toggleSound(){
+sound=!sound;
+document.getElementById("soundButton").innerHTML=sound ? "ON" : "OFF";
+}
+
+function toggleGPS(){
+gpsActive=!gpsActive;
+document.getElementById("gpsButton").innerHTML=gpsActive ? "ACTIVE" : "PAUSED";
+}
+
+function toggleNightVision(){
+nightVision=!nightVision;
+document.getElementById("nightVisionButton").innerHTML=nightVision ? "ON" : "OFF";
+}
+
+function newAlert(){
+document.getElementById("notice1").innerHTML="🚨 New Alert: Animal activity detected";
+}
+
+function changeFence(){
+let note=document.getElementById("fenceNote");
+note.style.display="block";
+note.innerHTML="🗺 Safe zone editor opened — drag the boundary on the GPS map above.";
+}
+
+function toggleTheme(){
+document.body.classList.toggle("light-mode");
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- PAGE: SUPPORT -->
+<!-- ===================================================== -->
+
+<div class="page" id="page-support">
+
+<section class="section">
+
+<h2>📨 Contact &amp; Support</h2>
+<p class="sub">Send a message and get an instant AI-drafted reply, plus a copy to our support team.</p>
+
+<div class="contact-box">
+
+<h3>Talk to Pulse</h3>
+<p class="contact-sub">This runs the same way behind the scenes as our automation: your message triggers a support notification and an AI-drafted reply from the same assistant that powers the chat bubble in the corner.</p>
+<p id="workflowStatusNote" class="contact-sub" style="margin-top:-10px;"></p>
+
+<input type="text" id="contactName" placeholder="Your Name">
+<input type="email" id="contactEmail" placeholder="Your Email">
+<textarea id="contactMessage" placeholder="How can we help?"></textarea>
+<p id="contactError" class="field-error"></p>
+
+<button onclick="submitContact()">Send Message</button>
+
+<div id="workflowTrace" class="workflow-trace"></div>
+<div id="aiReplyBox" class="ai-reply-box"></div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>⭐ Customer Reviews</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+<h3>🐶 Sarah &amp; Max</h3>
+<p class="stars">★★★★★</p>
+<p>"Pulse helped me track my dog during hikes. The GPS accuracy is amazing!"</p>
+</div>
+
+<div class="review-card">
+<h3>🐱 Emma &amp; Luna</h3>
+<p class="stars">★★★★★</p>
+<p>"The health alerts give me peace of mind."</p>
+</div>
+
+<div class="review-card">
+<h3>🐴 James &amp; Thunder</h3>
+<p class="stars">★★★★★</p>
+<p>"The horse collar's battery lasts weeks, and the barn camera caught a loose latch before it became a real problem."</p>
+</div>
+
+<div class="review-card">
+<h3>🐕 Priya &amp; Rex</h3>
+<p class="stars">★★★★★</p>
+<p>"The collar cam is genuinely fun — I get to see the walk from his point of view."</p>
+</div>
+
+<div class="review-card">
+<h3>🐄 Hank's Ranch</h3>
+<p class="stars">★★★★★</p>
+<p>"Four Ranch cams and a dozen livestock collars cover the whole property from one app."</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>❓ Frequently Asked Questions</h2>
+
+<div class="faq">
+<h3 onclick="toggleFAQ(1)">How long does the battery last?</h3>
+<p id="faq1">Collars range from 7 to 90 days depending on model. Cameras range from a 6-hour collar cam to a solar-assisted ranch cam that runs continuously.</p>
+</div>
+
+<div class="faq">
+<h3 onclick="toggleFAQ(2)">Is Pulse waterproof?</h3>
+<p id="faq2">Most collars and outdoor cameras use IP67 or IP68 protection. Indoor cameras are built for indoor use only.</p>
+</div>
+
+<div class="faq">
+<h3 onclick="toggleFAQ(3)">Can one account manage multiple animals and cameras?</h3>
+<p id="faq3">Yes. Add unlimited animals and cameras — everything shows up together in one dashboard.</p>
+</div>
+
+<div class="faq">
+<h3 onclick="toggleFAQ(4)">Do outdoor cameras need wifi?</h3>
+<p id="faq4">Trail and Ranch cams work offline and sync footage when they reconnect. Indoor and Yard cams need wifi for live streaming.</p>
+</div>
+
+<div class="faq">
+<h3 onclick="toggleFAQ(5)">Do collars and cameras work together?</h3>
+<p id="faq5">Yes — location from a collar and video from a nearby camera show up side by side in the same dashboard.</p>
+</div>
+
+<div class="faq">
+<h3 onclick="toggleFAQ(6)">How long is camera footage stored?</h3>
+<p id="faq6">Cloud storage ranges from 7 to 90 days depending on the camera. Trail cams also store locally on an SD card.</p>
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>🌎 Language</h2>
+
+<div class="language-box">
+
+<select onchange="changeLanguage(this.value)">
+<option>English</option>
+<option>Español</option>
+<option>Français</option>
+<option>Deutsch</option>
+<option>中文</option>
+</select>
+
+<p id="languageText" style="margin-top:25px;font-size:22px;">Welcome to Pulse</p>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+function toggleFAQ(number){
+let faq=document.getElementById("faq"+number);
+faq.style.display = (faq.style.display==="block") ? "none" : "block";
+}
+
+function changeLanguage(language){
+let text=document.getElementById("languageText");
+if(language==="Español"){
+text.innerHTML="Bienvenido a Pulse";
+}else if(language==="Français"){
+text.innerHTML="Bienvenue chez Pulse";
+}else if(language==="Deutsch"){
+text.innerHTML="Willkommen bei Pulse";
+}else if(language==="中文"){
+text.innerHTML="欢迎使用 Pulse";
+}else{
+text.innerHTML="Welcome to Pulse";
+}
+}
+
+/* =========================================================
+   WORKFLOW CONNECTION
+   Paste your real n8n Production webhook URLs here to make
+   this live. Leave either one blank to keep that feature
+   running the local demo simulation instead.
+   ========================================================= */
+
+const CONTACT_WEBHOOK_URL = ""; // e.g. "https://your-n8n.app/webhook/contact"
+const CHAT_WEBHOOK_URL    = ""; // e.g. "https://your-n8n.app/webhook/chat"
+
+/* Calls a real n8n webhook if a URL is configured above.
+   Throws on a missing URL, a network failure, or a non-2xx
+   response — every caller below wraps this in try/catch and
+   falls back to the local generateAIReply() demo, so a dead
+   or unconfigured webhook never breaks the page. This
+   try/catch + fallback is the site-side equivalent of the
+   error-catch branch the n8n workflow itself should have. */
+
+async function callWorkflow(url,payload){
+
+if(!url){
+throw new Error("NO_WEBHOOK_CONFIGURED");
+}
+
+let response=await fetch(url,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+
+if(!response.ok){
+throw new Error("WEBHOOK_HTTP_"+response.status);
+}
+
+let data=await response.json().catch(()=>({}));
+return data;
+
+}
+
+function wait(ms){
+return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+(function(){
+let contactNote=document.getElementById("workflowStatusNote");
+if(contactNote){
+contactNote.innerHTML = CONTACT_WEBHOOK_URL
+? "🟢 Connected — contact form calls your n8n webhook."
+: "🟡 No webhook URL set yet — running local demo mode. Set CONTACT_WEBHOOK_URL near the top of the script to go live.";
+}
+let chatNote=document.getElementById("chatConnectionNote");
+if(chatNote){
+chatNote.innerHTML = CHAT_WEBHOOK_URL
+? "Connected to your n8n chat workflow."
+: "Demo assistant — not connected to a live workflow yet.";
+}
+})();
+
+/* ---- Shared "AI" reply generator ----
+   Used as the LOCAL FALLBACK for both the contact form and
+   the chat widget below when no webhook is configured or
+   the real one fails — mirroring how the uploaded n8n
+   workflow feeds one Google Gemini Chat Model into two
+   separate triggers (the webhook flow and the chat flow). */
+
+function generateAIReply(message){
+let text=message.toLowerCase();
+
+if(text.includes("battery")){
+return "Battery life depends on the device — collars run 7–90 days, cameras from 6 hours (Collar Cam) up to solar-assisted always-on (Ranch Cam). Let us know which one and we'll confirm the exact spec.";
+}
+if(text.includes("water") || text.includes("rain") || text.includes("proof")){
+return "Most outdoor collars and cameras are IP67/IP68 rated. Indoor cameras aren't built for wet environments — happy to point you to the right model.";
+}
+if(text.includes("price") || text.includes("cost") || text.includes("cheap")){
+return "Collars start at $69, cameras start at $89. Tell us the animal or space and we'll recommend the right tier.";
+}
+if(text.includes("cancel") || text.includes("refund") || text.includes("return")){
+return "We can help with that — a member of our support team will follow up on the email you provided.";
+}
+if(text.includes("camera") || text.includes("cam")){
+return "For cameras, Indoor Pet Cam and Collar Cam suit pets, while Yard, Trail, and Ranch cams are built for outdoor and farm use. Want a recommendation for a specific space?";
+}
+if(text.includes("collar") || text.includes("dog") || text.includes("cat") || text.includes("horse")){
+return "Every collar shares the same GPS and health core — the size, battery, and price change based on the animal. Check the Collars page to see specs for yours.";
+}
+
+return "Thanks for reaching out! A member of our support team will follow up shortly, and in the meantime — is there anything about a specific collar or camera I can help with?";
+}
+
+/* ---- Contact form: mirrors Webhook -> Edit Fields -> Send a message + Respond to Webhook ---- */
+
+async function submitContact(){
+
+let name=document.getElementById("contactName").value.trim();
+let email=document.getElementById("contactEmail").value.trim();
+let message=document.getElementById("contactMessage").value.trim();
+let errorEl=document.getElementById("contactError");
+
+if(name===""||email===""||message===""){
+errorEl.style.display="block";
+errorEl.innerHTML="Please fill in your name, email, and message.";
+return;
+}
+
+errorEl.style.display="none";
+
+let trace=document.getElementById("workflowTrace");
+trace.innerHTML="";
+
+let replyBox=document.getElementById("aiReplyBox");
+replyBox.style.display="none";
+replyBox.innerHTML="";
+
+function addStep(text){
+let div=document.createElement("div");
+div.className="trace-step";
+div.innerHTML=text;
+trace.appendChild(div);
+setTimeout(()=>{div.classList.add("show");},50);
+}
+
+addStep("📨 Webhook received your message");
+await wait(400);
+addStep("🛠 Formatting fields");
+await wait(400);
+addStep("📧 Notification email sent to our support team");
+await wait(400);
+addStep("🤖 Generating AI auto-reply...");
+await wait(400);
+
+let replyText;
+
+try{
+
+let data=await callWorkflow(CONTACT_WEBHOOK_URL,{name:name,email:email,message:message});
+replyText = data.reply || data.output || JSON.stringify(data);
+addStep("✅ Live reply received from your n8n workflow");
+
+}catch(err){
+
+if(err.message==="NO_WEBHOOK_CONFIGURED"){
+addStep("ℹ️ No webhook URL set yet — using local demo assistant");
+}else{
+addStep("⚠️ Error caught — workflow unreachable ("+err.message+"), falling back to local assistant");
+}
+
+replyText = generateAIReply(message);
+
+}
+
+replyBox.innerHTML="<strong>Pulse Assistant:</strong><br>"+replyText;
+replyBox.style.display="block";
+
+document.getElementById("contactMessage").value="";
+
+}
+
+</script>
+
+</main>
+
+<!-- ===================================================== -->
+<!-- GLOBAL: CART -->
+<!-- ===================================================== -->
+
+<div class="cart-drawer" id="cartDrawer">
+
+<div class="cart-header">
+<h2>🛒 Your Cart</h2>
+<button onclick="closeCart()">✖</button>
+</div>
+
+<div id="cartItems">
+<p class="empty">Your cart is empty</p>
+</div>
+
+<div class="cart-total">
+<h3>Total: $<span id="cartTotal">0</span></h3>
+<button class="checkout-btn" onclick="closeCart();openCheckout();">Checkout</button>
+</div>
+
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<div class="confirmation" id="confirmation">
+<h2>🎉 Order Confirmed!</h2>
+<p id="confirmationText"></p>
+<button onclick="closeConfirmation()">Continue Shopping</button>
+</div>
+
+<script>
+
+let cart=[];
+
+function addToCart(name,price){
+cart.push({name:name,price:price});
+updateCart();
+openCart();
+}
+
+function updateCart(){
+let container=document.getElementById("cartItems");
+let total=0;
+container.innerHTML="";
+
+if(cart.length===0){
+container.innerHTML=`<p class="empty">Your cart is empty</p>`;
+}
+
+cart.forEach((item,index)=>{
+total+=item.price;
+container.innerHTML+=`
+<div class="cart-item">
+<h3>${item.name}</h3>
+<p>$${item.price}</p>
+<button onclick="removeItem(${index})">Remove</button>
+</div>
+`;
+});
+
+document.getElementById("cartTotal").innerHTML=total;
+document.getElementById("navCartCount").innerHTML=cart.length;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById("cartDrawer").classList.add("open");
+document.getElementById("cartOverlay").classList.add("show");
+}
+
+function closeCart(){
+document.getElementById("cartDrawer").classList.remove("open");
+document.getElementById("cartOverlay").classList.remove("show");
+}
+
+function openCheckout(){
+showPage("checkout");
+loadCheckout();
+}
+
+function loadCheckout(){
+let items=document.getElementById("checkoutItems");
+let total=0;
+items.innerHTML="";
+
+if(cart.length===0){
+items.innerHTML="No items in cart";
+}
+
+cart.forEach(item=>{
+total+=item.price;
+items.innerHTML+=`<div class="checkout-item">${item.name}<br>$${item.price}</div>`;
+});
+
+document.getElementById("checkoutTotal").innerHTML=total;
+}
+
+function placeOrder(){
+
+let name=document.getElementById("customerName").value.trim();
+let errorEl=document.getElementById("nameError");
+
+if(name===""){
+errorEl.style.display="block";
+errorEl.innerHTML="Please enter your name.";
+document.getElementById("customerName").focus();
+return;
+}
+
+if(cart.length===0){
+errorEl.style.display="block";
+errorEl.innerHTML="Your cart is empty — add a product before checking out.";
+return;
+}
+
+errorEl.style.display="none";
+
+document.getElementById("confirmationText").innerHTML=`
+Thank you ${name}!
+Your Pulse order has been placed.
+<br><br>
+This is a demo checkout — no real payment was processed.
+`;
+
+document.getElementById("confirmation").style.display="block";
+
+cart=[];
+updateCart();
+loadCheckout();
+
+}
+
+function closeConfirmation(){
+document.getElementById("confirmation").style.display="none";
+showPage("shop");
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- GLOBAL: CHAT WIDGET (mirrors "When chat message received" -> Basic LLM Chain) -->
+<!-- ===================================================== -->
+
+<div class="chat-widget">
+
+<button class="chat-toggle" onclick="toggleChatWidget()">💬</button>
+
+<div class="chat-panel" id="chatPanel">
+
+<div class="chat-header">
+<span>🤖 Pulse Assistant</span>
+<button onclick="toggleChatWidget()">✖</button>
+</div>
+
+<div class="chat-messages" id="chatMessages">
+<div class="chat-msg bot">Hi! Ask me about any collar or camera.</div>
+</div>
+
+<div class="chat-input-row">
+<input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter'){sendChatMessage()}">
+<button onclick="sendChatMessage()">Send</button>
+</div>
+
+<p id="chatConnectionNote" class="chat-demo-note">Demo assistant — not connected to a live AI model.</p>
+
+</div>
+
+</div>
+
+<script>
+
+function toggleChatWidget(){
+document.getElementById("chatPanel").classList.toggle("open");
+}
+
+async function sendChatMessage(){
+let input=document.getElementById("chatInput");
+let text=input.value.trim();
+if(text===""){return;}
+
+let messages=document.getElementById("chatMessages");
+
+let userMsg=document.createElement("div");
+userMsg.className="chat-msg user";
+userMsg.innerHTML=text;
+messages.appendChild(userMsg);
+
+input.value="";
+messages.scrollTop=messages.scrollHeight;
+
+let typing=document.createElement("div");
+typing.className="chat-msg bot";
+typing.innerHTML="…";
+messages.appendChild(typing);
+messages.scrollTop=messages.scrollHeight;
+
+let replyText;
+
+try{
+let data=await callWorkflow(CHAT_WEBHOOK_URL,{message:text});
+replyText = data.reply || data.output || JSON.stringify(data);
+}catch(err){
+replyText = generateAIReply(text);
+}
+
+typing.remove();
+
+let botMsg=document.createElement("div");
+botMsg.className="chat-msg bot";
+botMsg.innerHTML=replyText;
+messages.appendChild(botMsg);
+messages.scrollTop=messages.scrollHeight;
+
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- GLOBAL: APP DOWNLOAD + NEWSLETTER + FOOTER -->
+<!-- ===================================================== -->
+
+<section class="download-section">
+
+<h2>📱 Get The Pulse App</h2>
+
+<p>Control every collar and camera from one app — track location, watch live video, and get instant alerts, all in one place.</p>
+
+<div class="download-buttons">
+<button onclick="showAppMessage()">🍎 App Store</button>
+<button onclick="showAppMessage()">▶ Google Play</button>
+</div>
+
+<p id="appMessage" class="app-message"></p>
+
+</section>
+
+<section class="newsletter">
+
+<h2>Stay Updated</h2>
+<p>Get new product releases, updates, and animal tracking tips.</p>
+
+<div class="email-box">
+<input id="newsletterEmail" placeholder="Enter your email">
+<button onclick="subscribe()">Subscribe</button>
+</div>
+
+<p id="subscribeMessage"></p>
+
+</section>
+
+<div class="mobile-nav">
+<button onclick="showPage('home')">🏠<br>Home</button>
+<button onclick="showPage('shop')">🛍<br>Shop</button>
+<button onclick="openCart()">🛒<br>Cart</button>
+<button onclick="showPage('dashboard')">👤<br>Account</button>
+</div>
+
+<footer>
+
+<div class="footer-logo">Pulse<span>.</span></div>
+
+<div class="footer-links">
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('collars')">Collars</a>
+<a onclick="showPage('cameras')">Cameras</a>
+<a onclick="showPage('shop')">Shop</a>
+<a onclick="showPage('support')">Support</a>
+<a>Privacy</a>
+</div>
+
+<p>© 2026 Pulse</p>
+<p>Track them. Watch them. Every creature.</p>
+<p class="demo">Demo website only. No real purchases or payments are processed.</p>
+
+</footer>
+
+<script>
+
+function subscribe(){
+let emailInput=document.getElementById("newsletterEmail");
+let email=emailInput.value.trim();
+
+if(email===""){
+document.getElementById("subscribeMessage").innerHTML="Please enter an email.";
+return;
+}
+
+document.getElementById("subscribeMessage").innerHTML="✅ Successfully subscribed!";
+emailInput.value="";
+}
+
+function showAppMessage(){
+let m=document.getElementById("appMessage");
+m.innerHTML="📱 The Pulse app is coming soon — this demo doesn't link to a real store yet.";
+m.style.display="block";
+}
+
+</script>
+
+</body>
+</html>
